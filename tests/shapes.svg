@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40">
+  <defs><path id="dot" d="M0 -12A12 12 0 1 1 0 12A12 12 0 1 1 0 -12Z"/></defs>
+  <use href="#dot" x="20" y="20" style="fill:#e84028;fill-opacity:0.5"/>
+  <style>.frame { fill: #2ea5db; fill-rule: evenodd }</style>
+  <path class="frame" d="M40 0h40v40h-40Z M52 12h16v16h-16Z"/>
+</svg>

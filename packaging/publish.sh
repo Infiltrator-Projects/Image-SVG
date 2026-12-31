@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Image-SVG $version" \
-        --notes 'Sample provider for the Image v1 ABI. Both installers place sample-image-svg.so in /System/Resources/DataTypes/Images. Only synthetic sample data is supported.'
+        --notes 'SVG vector paths, shapes, fills, gradients, strokes and transforms. Both installers place sample-image-svg.so in /System/Resources/DataTypes/Images.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest

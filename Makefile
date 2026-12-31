@@ -4,9 +4,9 @@
 CXX ?= c++
 CC ?= cc
 OUTPUT := build/sample-image-svg.so
-HEADERS := $(wildcard include/infiltratr/*.h)
+HEADERS := $(wildcard *.hpp) $(wildcard include/infiltratr/*.h)
 FLAGS := -O2 -Iinclude -Wall -Wextra -Wpedantic -Werror -Wshadow
-MODULE_FLAGS := -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -fPIC -fvisibility=hidden \
+MODULE_FLAGS := -ffreestanding -fno-math-errno -ffp-contract=off -fno-builtin -fno-exceptions -fno-rtti -fPIC -fvisibility=hidden \
 	-fno-threadsafe-statics -fno-asynchronous-unwind-tables -fno-unwind-tables \
 	-fno-stack-protector -nostdlib -shared -Wl,-z,defs,-z,noexecstack,-z,relro,-z,now
 

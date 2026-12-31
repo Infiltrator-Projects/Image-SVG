@@ -1,30 +1,34 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Image-SVG
 
-This InfiltratorOS starter demonstrates the **Image v1** ABI for a future SVG provider. It exports `infiltratr_image_provider_v1` from `build/sample-image-svg.so`. The calling program selects the provider and supplies the input bytes.
+Standalone SVG decoder for the InfiltratorOS [Image v1 ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md). The module implements the decoder directly in C++20. It has no external library imports and uses the amd64 Linux kernel's anonymous memory mappings for storage.
 
-**Sample only.** Real SVG files are unsupported. This module advertises no filename extensions.
+## Try it
 
-## Try the sample
+Install either [release package](https://github.com/Infiltrator-Projects/Image-SVG/releases/latest), then open [coast.svg](tests/coast.svg) or another SVG file with [Image Viewer](https://github.com/Infiltrator-Projects/Image-Viewer/releases/latest).
 
-Run `make check` on Linux with GNU Make, binutils, coreutils, a C11 compiler and a C++20 compiler. The module has no runtime library dependencies. The C test program loads it and checks the returned function table.
+```sh
+/Programs/image-viewer tests/coast.svg
+```
 
-The sample record consists of the ASCII string `sample-image-svg`, one line feed and two data bytes. The bytes give the grey levels of two neighbouring pixels. The test uses bytes `20 e0` in hexadecimal. Opening a ninth simultaneous reader returns `INFILTRATR_FILE_LIMIT`. Closing a reader frees its slot. Unimplemented optional functions are null.
+The viewer's sample buttons still send the original two-pixel records. Use **Open** or a file argument to test a full image.
 
-## Install the sample
+## Decoding
 
-Choose either release asset. Both install one file at `/System/Resources/DataTypes/Images/sample-image-svg.so`. The Debian package manager tracks the module under `infiltrator-image-svg`. Removing it leaves other providers in place.
+The decoder parses SVG markup and draws at the caller's requested resolution. It handles viewBox scaling, groups, transforms, internal use references, paths with straight lines, curves and elliptical arcs, basic shapes, presentation attributes, inline styles, simple class, ID and element rules, solid colours, linear and radial gradients, fills and strokes. An active-edge rasteriser combines 4 × 4 subpixel coverage with alpha blending.
 
-- For the prebuilt amd64 package, run `sudo dpkg --install ./infiltrator-image-svg_0.0.2_amd64.deb`.
-- For a local CPU build, run `bash ./image-svg-0.0.2-native-installer.run`. It fetches the exact public source commit, builds and tests the module, then installs a native package with the version suffix `+native1`. If build tools are missing, the installer requests them through APT.
-- To build without installing or changing system packages, add `--build-only --output ./packages` to the native installer command. The build needs Git, GNU Make, GCC, G++, binutils, coreutils and dpkg.
+This is a static SVG subset. Text layout, external resources, filters, masking, clipping paths, animation and scripting are unsupported. Some advanced style, stroke and group opacity rules are approximated. Unsupported elements can be omitted in a mixed drawing. The renderer never fetches a URL or runs a script.
 
-Use `make release` from a clean, committed amd64 checkout to generate both files in `dist/`. Run `make check-package` to test the native download and both packages in a temporary installation root. Real SVG file support remains pending.
+The provider probes the file contents and supplies the required open, render and close operations. Output uses straight-alpha `0xAARRGGBB` pixels. Up to eight readers can be open at once. The input size limit is 8 MB, with at most 32,768 XML nodes and 64 nesting levels. Rendering is limited to 16,777,216 pixels per surface and bounded shape complexity.
 
-## Format work
+## Packaging and verification
 
-Render SVG vector shapes into the requested pixel area. Keep the sample identity until real files, invalid inputs and resource limits have been tested. Run `make clean` to remove the temporary build outputs.
+The package `infiltrator-image-svg` upgrades the existing module in place at `/System/Resources/DataTypes/Images/sample-image-svg.so`. The filename and provider ID remain stable for compatibility with InfiltratorOS 1.0.178. The display name is now SVG.
 
-The [published ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md) and headers come from Libraries 1.19.99. `make check` verifies the bundled headers against `CONTRACT.sha256` and audits the module's imports and exports.
+- `make check` builds the module and its C test host. It checks the pinned ABI headers, the single public entry point, zero imports, absence of linked libraries, valid pixels, cancellation, truncation and resource bounds.
+- `make release` builds a portable amd64 Debian package and a native installer from a clean committed checkout. The native installer fetches the pinned commit and compiles it for the local CPU.
+- `make check-package` tests both packages, upgrade and removal using a temporary package database. Building requires a C11 and C++20 toolchain, Make, binutils, coreutils, Git, Bash and dpkg. No codec development packages are required.
+
+The checks cover the landscape at two different resolutions, local references, arcs, transparent paint and an even-odd cutout. GitHub Actions installs both builds on a disposable host and checks the displayed colours in the actual Image Viewer window. The GUI test tools are only used by CI. Screenshots are retained in the workflow's `viewer-windows` artifact.
 
 Licensed under [GPL-3.0-or-later](LICENSE).

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <title>Evening at the headland</title>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#586da7"/>
+      <stop offset="0.67" stop-color="#f39780"/>
+      <stop offset="1" stop-color="#ffd79a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="225" fill="url(#sky)"/>
+  <circle cx="462" cy="97" r="52" fill="#ffea94"/>
+  <path fill="#625482" d="M0 160 Q50 120 125 159 T265 170 L310 215 H0 Z"/>
+  <path fill="#383d66" d="M0 172 L61 143 85 158 128 169 173 190 218 216 H0 Z"/>
+  <rect y="210" width="640" height="150" fill="#166883"/>
+  <g transform="translate(494 73)">
+    <path d="M-10 32 H10 L17 143 H-17Z" fill="#fff4d1"/>
+    <path d="M-12 60H12L14 86H-14Z M-15 112H15L17 135H-17Z" fill="#cf4945"/>
+    <rect x="-12" y="12" width="24" height="22" fill="#272c49"/>
+    <rect x="-8" y="14" width="16" height="14" rx="2" fill="#ffd860"/>
+    <path d="M-18 13L0 -1 18 13Z M-18 30H18V35H-18Z" fill="#23223c"/>
+  </g>
+  <path fill="#192a46" d="M640 160 Q595 155 554 190 L450 207 408 231 328 265 294 297 205 328 183 360 H640Z"/>
+  <path fill="#f19c83" d="M356 219H422L353 228H274Z M242 244H365L315 252H205Z M90 313H212L122 322H57Z"/>
+  <g stroke="#bdd7c1" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M20 246 h68 M82 264 h49 M160 232 h38 M133 292 h102 M28 340 h77"/>
+  </g>
+  <g fill="none" stroke="#29263d" stroke-width="3" stroke-linecap="round">
+    <path d="M188 82 q12 -6 23 4 q7 -15 20 -14 M257 60 q8 -3 16 5 q5 -9 14 -9"/>
+  </g>
+</svg>

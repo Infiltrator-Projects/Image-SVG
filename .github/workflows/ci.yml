@@ -13,7 +13,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -23,8 +23,31 @@ jobs:
           make check CC=gcc CXX=g++
           make clean
           make check CC=clang CXX=clang++
-      - name: Test portable package, native installer, upgrade and removal
+      - name: Prepare the released Image Viewer on the disposable runner
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y --no-install-recommends libgtk-3-0t64 xvfb xauth xdotool python3-gi gir1.2-gtk-3.0
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Image-Viewer/releases/download/v0.1.0/image-viewer_0.1.0_amd64.deb -o viewer.deb
+          echo "54506738042efb8d460654f85d10865d044e910fce0ba588921ddb3448ab82f1  viewer.deb" | sha256sum -c -
+          sudo dpkg --install viewer.deb
+      - name: Test portable and native packages, upgrade, viewer pixels and removal
+        env:
+          CHECK_VIEWER: ${{ github.event_name != 'pull_request' && '1' || '0' }}
+          GDK_BACKEND: x11
+          NO_AT_BRIDGE: '1'
         run: make check-package
+      - name: Retain screenshots of actual viewer windows
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name != 'pull_request'
+        with:
+          name: viewer-windows
+          path: ${{ runner.temp }}/viewer-windows/
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

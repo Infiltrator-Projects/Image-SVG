@@ -50,6 +50,14 @@ for kind in portable aggressive; do
     [[ $("${query[@]}" -W -f='${Version}' "$pkg") == "$expected" ]]
     [[ $(sha256sum "$root$target" | cut -d' ' -f1) == "$(dpkg-deb -f "$deb" X-Infiltrator-Resource-SHA256)" ]]
     ./build/check "$root$target"
+    if [[ ${CHECK_VIEWER:-0} == 1 ]]; then
+        [[ ${RUNNER_ENVIRONMENT:-} == github-hosted && -x /Programs/image-viewer ]]
+        sudo dpkg --install "$deb"
+        [[ $(dpkg-query -W -f='${Version}' "$pkg") == "$expected" ]]
+        cmp "$target" "$root$target"
+        evidence="$RUNNER_TEMP/viewer-windows"
+        xvfb-run -a -s "-screen 0 1024x768x24" /usr/bin/python3 tests/window.py coast tests/coast.svg "$evidence/$kind-coast.png"
+    fi
     printf 'PASS %s installed %s\n' "$kind" "$target"
 done
 "${database[@]}" --purge "$pkg"
