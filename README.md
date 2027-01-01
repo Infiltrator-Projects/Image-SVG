@@ -27,7 +27,7 @@ The provider probes the file contents and supplies the required open, render and
 
 ## Packaging and verification
 
-The package `infiltrator-image-svg` upgrades the existing module in place at `/System/Resources/DataTypes/Images/sample-image-svg.so`. The filename and provider ID remain stable for compatibility with InfiltratorOS 1.0.178. The display name is now SVG.
+The portable and native installers put `image-svg.so` in `/System/Resources/DataTypes/Images`. Upgrading `infiltrator-image-svg` replaces the previous module. The provider ID is `image-svg`.
 
 - `make check` builds the module and its C test host. It checks the pinned ABI headers, the single public entry point, zero imports, absence of linked libraries, valid pixels, cancellation, truncation and resource bounds.
 - `make release` builds a portable amd64 Debian package and a native installer from a clean committed checkout. The native installer fetches the pinned commit and compiles it for the local CPU.

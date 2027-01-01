@@ -3,7 +3,7 @@
 #include "decode.hpp"
 
 namespace {
-constexpr char sample[] = "sample-image-svg\n";
+constexpr char test_record[] = "image-svg\n";
 struct Reader { bool busy; Picture image; };
 Reader readers[8]{};
 
@@ -14,8 +14,8 @@ int identify(const InfiltratrFileSourceV1 *source, bool &demo) {
     u8 head[probe_bytes];
     const int status = source->read_at(source->context, 0, head, n);
     if (status != OK) return status;
-    demo = source->size_bytes == sizeof sample + 1;
-    for (size_t i = 0; demo && i < sizeof sample - 1; ++i) demo = head[i] == sample[i];
+    demo = source->size_bytes == sizeof test_record + 1;
+    for (size_t i = 0; demo && i < sizeof test_record - 1; ++i) demo = head[i] == test_record[i];
     return demo || matches(head, n) ? OK : MISS;
 }
 int32_t probe(const InfiltratrFileSourceV1 *source) {
@@ -118,7 +118,7 @@ constexpr InfiltratrImageProviderV1 make_table() {
     InfiltratrImageProviderV1 api{};
     api.struct_size = sizeof api;
     api.abi_version = INFILTRATR_IMAGE_PROVIDER_ABI;
-    api.id = "sample-image-svg";
+    api.id = "image-svg";
     api.name = "SVG";
     api.extensions = "svg";
     api.probe = probe;
