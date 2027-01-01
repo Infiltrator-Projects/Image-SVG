@@ -7,7 +7,7 @@ version=$(<VERSION)
 [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
 tag="v$version"
 run="image-svg-$version-native-installer.run"
-deb="infiltrator-image-svg_${version}_amd64.deb"
+deb="image-svg_${version}_amd64.deb"
 [[ -s dist/$run && -s dist/$deb && ! -L dist/$run && ! -L dist/$deb ]]
 [[ $(dpkg-deb -f "dist/$deb" X-Infiltrator-Source-Revision) == "$GITHUB_SHA" ]]
 grep -Fq "revision='$GITHUB_SHA'" "dist/$run"
@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Image-SVG $version" \
-        --notes 'Installs image-svg.so in the existing folder. The native installer reports missing build tools without installing other packages. Both package profiles are checked independently of Image Viewer and the desktop libraries.'
+        --notes 'The Debian package is image-svg. Both installers place image-svg.so in the existing folder. The native installer reports missing build tools without installing other packages. Both package profiles are checked independently of Image Viewer and the desktop libraries.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest
