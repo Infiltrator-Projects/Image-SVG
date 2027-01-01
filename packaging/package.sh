@@ -47,8 +47,8 @@ X-Infiltrator-Source-Revision: $revision
 X-Infiltrator-Common-Revision: $common
 X-Infiltrator-Native-Profile: $profile
 X-Infiltrator-Resource-SHA256: $sha
-Description: InfiltratorOS $repository decoder for the Image v1 ABI
- SVG vector paths, shapes, fills, gradients, strokes and transforms.
+Description: InfiltratorOS $repository reader and writer for the Image v1 ABI
+ Static SVG rendering, self-contained SVG export and thumbnails.
 CONTROL
 deb="${package}_${version}_${arch}.deb"
 dpkg-deb --root-owner-group -Zxz --build "$root" "$stage/$deb"

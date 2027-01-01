@@ -31,7 +31,11 @@ audit: $(OUTPUT)
 	@test ! -s build/imports.txt || { cat build/imports.txt; exit 1; }
 	@if grep -E '\((NEEDED|INIT|FINI|INIT_ARRAY|FINI_ARRAY|PREINIT_ARRAY|TEXTREL|RPATH|RUNPATH)\)' build/dynamic.txt; then exit 1; fi
 
-check: audit build/check
+build/roundtrip: tests/roundtrip.c $(HEADERS) Makefile | build
+	$(CC) -std=c11 $(FLAGS) "$<" -ldl -o "$@"
+
+check: audit build/check build/roundtrip
+	./build/roundtrip "./$(OUTPUT)"
 	./build/check "./$(OUTPUT)"
 
 clean:

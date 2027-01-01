@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "raster.hpp"
+#include "embedded.hpp"
 namespace {
 struct Scene {
     Document &doc;
@@ -31,7 +32,13 @@ struct Scene {
             Matrix shift=Matrix::translate(length_of(tag.get("x"),viewport.w),length_of(tag.get("y"),viewport.h));
             return element(id,m*shift,style,depth+1);
         }
-        if (name=="text" || name=="image" || name=="foreignObject" || name=="script") {
+        if (name=="image") {
+            int rc=embedded::paint(tag,m,viewport,style.alpha,raster);
+            if (rc==UNAVAILABLE) { unsupported=true; return OK; }
+            if (!rc) ++drawn;
+            return rc;
+        }
+        if (name=="text" || name=="foreignObject" || name=="script") {
             unsupported=true; return OK;
         }
         Path path{points,m};
@@ -65,7 +72,7 @@ static int decode(const u8 *data,size_t len,Picture &im) {
     return OK;
 }
 static int draw_svg(const Picture &im, InfiltratrSurface &surface) {
-    if (surface.width>16384 || surface.height>16384 || surface.width*surface.height>16777216) return LIMIT;
+    if (surface.width>16384 || surface.height>16384 || surface.width*surface.height>max_pixels) return LIMIT;
     Document doc;
     int status=doc.parse(input(im.vector,im.length));
     if (status) return status;

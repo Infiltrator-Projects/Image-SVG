@@ -31,9 +31,11 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get install -y --no-install-recommends libgtk-3-0t64 xvfb xauth xdotool python3-gi gir1.2-gtk-3.0
           cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Image-Viewer/releases/download/v0.1.0/image-viewer_0.1.0_amd64.deb -o viewer.deb
-          echo "54506738042efb8d460654f85d10865d044e910fce0ba588921ddb3448ab82f1  viewer.deb" | sha256sum -c -
-          sudo dpkg --install viewer.deb
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Image-Viewer/releases/download/v0.2.0/image-viewer_0.2.0_amd64.deb -o viewer.deb
+          echo "bf8476e27e0e7ff917cb77824b3c655c3d6cd18677e69e2c2db1816f7faaddfe  viewer.deb" | sha256sum -c -
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/FileRequester/releases/download/v0.1.1/infiltrator-file-requester_0.1.1_amd64.deb -o requester.deb
+          echo "62c45fc45e7a575cba157ef6580885320d643c84bf3cd0db3487b87c307fdf47  requester.deb" | sha256sum -c -
+          sudo dpkg --install viewer.deb requester.deb
       - name: Test portable and native packages, upgrade, viewer pixels and removal
         env:
           CHECK_VIEWER: ${{ github.event_name != 'pull_request' && '1' || '0' }}

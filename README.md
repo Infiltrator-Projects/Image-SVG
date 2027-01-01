@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Image-SVG
 
-Standalone SVG decoder for the InfiltratorOS [Image v1 ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md). The module implements the decoder directly in C++20. It has no external library imports and uses the amd64 Linux kernel's anonymous memory mappings for storage.
+Standalone SVG reader and writer for the InfiltratorOS [Image v1 ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md). The module implements the decoder directly in C++20. It has no external library imports and uses the amd64 Linux kernel's anonymous memory mappings for storage.
 
 ## Try it
 
@@ -11,15 +11,19 @@ Install either [release package](https://github.com/Infiltrator-Projects/Image-S
 /Programs/image-viewer tests/coast.svg
 ```
 
-The viewer's sample buttons still send the original two-pixel records. Use **Open** or a file argument to test a full image.
+## Saving pictures
+
+The Image v1 writer receives pixels. It stores those pixels as a lossless PNG inside a self-contained SVG document with the original canvas size and transparency. The PNG codec is built from InfiltratorOS code. No separate PNG module is needed.
+
+**Save edited pictures to a new name if you need the original paths and text.** An exported picture has one embedded image. An unedited same-format copy in Image Viewer 0.2.0 preserves the original SVG source.
 
 ## Decoding
 
-The decoder parses SVG markup and draws at the caller's requested resolution. It handles viewBox scaling, groups, transforms, internal use references, paths with straight lines, curves and elliptical arcs, basic shapes, presentation attributes, inline styles, simple class, ID and element rules, solid colours, linear and radial gradients, fills and strokes. An active-edge rasteriser combines 4 × 4 subpixel coverage with alpha blending.
+The decoder parses SVG markup and draws at the caller's requested resolution. It handles viewBox scaling, groups, transforms, internal use references, paths with straight lines, curves and elliptical arcs, basic shapes, presentation attributes, inline styles, simple class, ID and element rules, solid colours, linear and radial gradients, fills, strokes and embedded base64 PNG images. An active-edge rasteriser combines 4 × 4 subpixel coverage with alpha blending.
 
 This is a static SVG subset. Text layout, external resources, filters, masking, clipping paths, animation and scripting are unsupported. Some advanced style, stroke and group opacity rules are approximated. Unsupported elements can be omitted in a mixed drawing. The renderer never fetches a URL or runs a script.
 
-The provider probes the file contents and supplies the required open, render and close operations. Output uses straight-alpha `0xAARRGGBB` pixels. Up to eight readers can be open at once. The input size limit is 8 MB, with at most 32,768 XML nodes and 64 nesting levels. Rendering is limited to 16,777,216 pixels per surface and bounded shape complexity.
+The provider probes the file contents and supplies the required open, render and close operations. Output uses straight-alpha `0xAARRGGBB` pixels. Up to eight readers can be open at once. The input size limit is 128 MB, with at most 32,768 XML nodes and 64 nesting levels. Rendering is limited to 67,108,864 pixels per surface, 16,384 pixels per side and bounded shape complexity.
 
 ## Packaging and verification
 

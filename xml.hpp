@@ -2,7 +2,7 @@
 #pragma once
 #include "storage.hpp"
 namespace {
-constexpr size_t probe_bytes = 8192, format_limit = max_input / 16;
+constexpr size_t probe_bytes = 8192, format_limit = max_input;
 constexpr int node_cap = 32768;
 static bool space(char c) { return c==' ' || c=='\t' || c=='\r' || c=='\n'; }
 static bool digit(char c) { return c>='0' && c<='9'; }
