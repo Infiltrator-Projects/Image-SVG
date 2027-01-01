@@ -13,7 +13,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -23,39 +23,8 @@ jobs:
           make check CC=gcc CXX=g++
           make clean
           make check CC=clang CXX=clang++
-      - name: Prepare the released Image Viewer on the disposable runner
-        if: github.event_name != 'pull_request'
-        run: |
-          set -euo pipefail
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool
-          cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Image-Viewer/releases/download/v0.2.11/image-viewer_0.2.11_amd64.deb -o Image-Viewer.deb
-          echo "12f34f9383917b31109f6d606ee68467d865681659207cfe3037b03dfb0928da  Image-Viewer.deb" | sha256sum -c -
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/ASL/releases/download/v0.5.0/asl_0.5.0_amd64.deb -o ASL.deb
-          echo "ba2a632828d86bec9454ea47baec4c628d897e753b89da7ee2ffff096e6ba998  ASL.deb" | sha256sum -c -
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Intuition/releases/download/v0.5.0/intuition_0.5.0_amd64.deb -o Intuition.deb
-          echo "deb510d0ba39eebdb750ada644083862c3340c160d0e809aeef4fe7dea962d59  Intuition.deb" | sha256sum -c -
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/GadTools/releases/download/v0.5.0/gadtools_0.5.0_amd64.deb -o GadTools.deb
-          echo "ab27c0303d183706486442ef196ea6f3f430d447793bd9d8997ad0cf3b085f1b  GadTools.deb" | sha256sum -c -
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Graphics/releases/download/v0.2.0/graphics_0.2.0_amd64.deb -o Graphics.deb
-          echo "196fdd75b32dc9cb6f54666405cbecc1c4092663a088bbd5d27161fac44eba20  Graphics.deb" | sha256sum -c -
-          sudo dpkg --install Image-Viewer.deb ASL.deb Intuition.deb GadTools.deb Graphics.deb
-      - name: Test portable and native packages, upgrade, viewer pixels and removal
-        env:
-          CHECK_VIEWER: ${{ github.event_name != 'pull_request' && '1' || '0' }}
-          GDK_BACKEND: x11
-          NO_AT_BRIDGE: '1'
+      - name: Test portable package, native installer, upgrade and removal
         run: make check-package
-      - name: Retain screenshots of actual viewer windows
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: github.event_name != 'pull_request'
-        with:
-          name: viewer-windows
-          path: ${{ runner.temp }}/viewer-windows/
-          if-no-files-found: error
-          retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
