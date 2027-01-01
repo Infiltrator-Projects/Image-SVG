@@ -29,13 +29,19 @@ jobs:
           set -euo pipefail
           test "$RUNNER_ENVIRONMENT" = github-hosted
           sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get install -y --no-install-recommends libgtk-3-0t64 xvfb xauth xdotool python3-gi gir1.2-gtk-3.0
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool
           cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Image-Viewer/releases/download/v0.2.0/image-viewer_0.2.0_amd64.deb -o viewer.deb
-          echo "bf8476e27e0e7ff917cb77824b3c655c3d6cd18677e69e2c2db1816f7faaddfe  viewer.deb" | sha256sum -c -
-          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/FileRequester/releases/download/v0.1.1/infiltrator-file-requester_0.1.1_amd64.deb -o requester.deb
-          echo "62c45fc45e7a575cba157ef6580885320d643c84bf3cd0db3487b87c307fdf47  requester.deb" | sha256sum -c -
-          sudo dpkg --install viewer.deb requester.deb
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Image-Viewer/releases/download/v0.2.11/image-viewer_0.2.11_amd64.deb -o Image-Viewer.deb
+          echo "12f34f9383917b31109f6d606ee68467d865681659207cfe3037b03dfb0928da  Image-Viewer.deb" | sha256sum -c -
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/ASL/releases/download/v0.5.0/asl_0.5.0_amd64.deb -o ASL.deb
+          echo "ba2a632828d86bec9454ea47baec4c628d897e753b89da7ee2ffff096e6ba998  ASL.deb" | sha256sum -c -
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Intuition/releases/download/v0.5.0/intuition_0.5.0_amd64.deb -o Intuition.deb
+          echo "deb510d0ba39eebdb750ada644083862c3340c160d0e809aeef4fe7dea962d59  Intuition.deb" | sha256sum -c -
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/GadTools/releases/download/v0.5.0/gadtools_0.5.0_amd64.deb -o GadTools.deb
+          echo "ab27c0303d183706486442ef196ea6f3f430d447793bd9d8997ad0cf3b085f1b  GadTools.deb" | sha256sum -c -
+          curl -fsSL --retry 3 --max-time 60 https://github.com/Infiltrator-Projects/Graphics/releases/download/v0.2.0/graphics_0.2.0_amd64.deb -o Graphics.deb
+          echo "196fdd75b32dc9cb6f54666405cbecc1c4092663a088bbd5d27161fac44eba20  Graphics.deb" | sha256sum -c -
+          sudo dpkg --install Image-Viewer.deb ASL.deb Intuition.deb GadTools.deb Graphics.deb
       - name: Test portable and native packages, upgrade, viewer pixels and removal
         env:
           CHECK_VIEWER: ${{ github.event_name != 'pull_request' && '1' || '0' }}
