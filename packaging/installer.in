@@ -17,7 +17,7 @@ while (($#)); do
         --system-package-mode) shift ;; # Same dpkg ownership for OS and direct installs.
         --help|-h)
             echo "$repository $version image decoder"
-            echo 'Installs /System/Resources/DataTypes/Images/image-svg.so'
+            echo 'Installs /System/Libraries/Images/SVG.so'
             echo 'Options include --profile aggressive|native|portable, --jobs N and --system-package-mode.'
             echo 'Use --build-only --output DIRECTORY to create a DEB without installing.'
             exit 0 ;;

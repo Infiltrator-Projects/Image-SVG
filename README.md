@@ -1,14 +1,14 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Image-SVG
 
-Standalone SVG reader and writer for the InfiltratorOS [Image v1 ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md). The module implements the decoder directly in C++20. It has no external library imports and uses the amd64 Linux kernel's anonymous memory mappings for storage.
+Standalone SVG reader and writer for the InfiltratorOS [Image v1 ABI](https://github.com/Infiltrator-Projects/Libraries/blob/723228db177551da3464b5fcd445992bf20c74c9/docs/Provider-ABIs-v1.md). The module implements the decoder directly in C++20. It has no external library imports and uses the amd64 Linux kernel's anonymous memory mappings for storage.
 
 ## Try it
 
 Install either [release package](https://github.com/Infiltrator-Projects/Image-SVG/releases/latest), then open [coast.svg](tests/coast.svg) or another SVG file with [Image Viewer](https://github.com/Infiltrator-Projects/Image-Viewer/releases/latest).
 
 ```sh
-/Programs/image-viewer tests/coast.svg
+"/Programs/Image Viewer" tests/coast.svg
 ```
 
 ## Saving pictures
@@ -27,7 +27,7 @@ The provider probes the file contents and supplies the required open, render and
 
 ## Packaging and verification
 
-The portable and native installers put `image-svg.so` in `/System/Resources/DataTypes/Images`. The Debian package and provider ID are both `image-svg`.
+The portable and native installers put `SVG.so` in `/System/Libraries/Images`. The Debian package and provider ID are both `image-svg`.
 
 - `make check` builds the module and its C test host. It checks the pinned ABI headers, the single public entry point, zero imports, absence of linked libraries, valid pixels, cancellation, truncation and resource bounds.
 - `make release` builds a portable amd64 Debian package and a native installer from a clean committed checkout. The native installer fetches the pinned commit and compiles it for the local CPU.
